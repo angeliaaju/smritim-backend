@@ -1,259 +1,76 @@
-# SMRITIM Backend API
+# Smritim | Backend API
 
-Production-grade Node.js backend powering the **SMRITIM / MediRaksha** platform.
+Node.js backend for the Smritim patient medication-adherence and clinical safety platform.
 
----
+The API supports medication-related workflows, patient–clinician interactions, adverse-drug-reaction (ADR) reporting, PvPI case workflows, chatbot interactions, and audit logging.
 
-## 🧠 Overview
+## Capabilities
 
-The SMRITIM Backend provides:
-- Medication management
-- Patient–clinician workflows
-- ADR detection & rule evaluation
-- PvPI case creation & submission
-- AI-assisted patient chatbot
-- Audit logging & compliance tracking
+- Medication and patient workflow APIs
+- Patient, clinician, and hospital-administrator roles
+- Rule-based ADR evaluation and alert generation
+- PvPI case creation, review, and submission workflows
+- Patient chatbot endpoints for adherence and symptom flows
+- Audit records for sensitive actions
 
-Built with **Node.js + Express + Sequelize (MySQL)**.
+## Architecture
 
----
+```mermaid
+flowchart TD
+    CLIENT[Smritim Flutter Client] --> ROUTES[Express REST Routes]
+    ROUTES --> MW[Authentication / Role Middleware]
+    MW --> SERVICES[Services and Rule Evaluation]
+    SERVICES --> MODELS[Sequelize Models]
+    MODELS --> DB[(MySQL)]
+    SERVICES --> AUDIT[Audit Logging]
+```
 
-## 🏗️ Architecture
+The project README and source tree describe routes, models, services, middleware, chatbot orchestration, and database configuration. Refer to the implementation for the authoritative endpoint and behaviour details.
 
-**Core layers**
-- Routes (REST APIs)
-- Services (business logic)
-- Models (Sequelize ORM)
-- Middleware (auth, audit, role-based access)
-- Rules engine (ADR evaluation)
-- Chatbot orchestration layer
+## Technology
 
----
-
-## 🔑 Key Features
-
-### 👩‍⚕️ Clinical Safety
-- Rule-based ADR detection
-- Severity classification (low → critical)
-- Auto-alert generation
-
-### 🧑‍🤝‍🧑 Roles
-- Patient
-- Clinician
-- Hospital Admin
-
-### 📋 PvPI Workflow
-- Create PvPI case from alert
-- Review & verify
-- Submit to PvPI (admin)
-- Full audit trail
-
-### 🤖 Patient Chatbot
-- Adherence logging
-- Symptom selection (rule-backed)
-- Malayalam + English support
-- LLM fallback
-
----
-
-## 🧱 Tech Stack
-
-- Node.js 18+
-- Express.js
+- Node.js
+- Express
 - Sequelize ORM
 - MySQL
-- JWT Authentication
-- OpenAI / LLM integration
-- Role-based access control
+- JWT-based authentication
+- LLM integration for chatbot functionality
 
----
+## Project structure
 
-## 📁 Project Structure
-
-```
-backend/
-├── app.js
-├── server.js
-├── routes/
-│   ├── auth.js
-│   ├── alerts.js
-│   ├── pvpi.js
-│   ├── dailyLogs.js
-│   ├── chatbot.js
-│   └── drugs.js
-├── models/
-│   ├── User.js
-│   ├── Medication.js
-│   ├── Rule.js
-│   ├── Alert.js
-│   ├── PvpiCase.js
-│   ├── AuditLog.js
-│   └── index.js
-├── services/
-│   ├── ruleEngine.js
-│   ├── chatbotService.js
-│   └── auditLogger.js
-├── middleware/
-│   ├── auth.js
-│   └── roleGuard.js
-├── config/
-│   └── database.js
-├── .env.example
-└── package.json
+```text
+routes/
+models/
+services/
+middleware/
+config/
+app.js
+server.js
 ```
 
----
+## Configure the environment
 
-## ⚙️ Environment Variables
+1. Install dependencies.
+2. Create a local `.env` using the safe template in `.env.example`.
+3. Configure database connectivity and any required integration credentials.
+4. Start the server using the scripts defined in `package.json`.
 
-Create `.env` from `.env.example`
+Never commit a populated `.env` file, access tokens, database passwords, or production credentials.
 
-```env
-NODE_ENV=development
-PORT=4000
-
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=yourpassword
-DB_NAME=smritim
-
-JWT_SECRET=supersecret
-
-OPENAI_API_KEY=sk-xxxx
-```
-
-> ⚠️ Never commit `.env` to GitHub.
-
----
-
-## 🗄️ Database Setup
-
-1. Create MySQL database
-```sql
-CREATE DATABASE smritim;
-```
-
-2. Run migrations / sync
-```bash
-npm run migrate
-# or
-npm run dev
-```
-
----
-
-## ▶️ Run Locally
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Server runs on:
-```
-http://localhost:4000
-```
+Check the actual `package.json` scripts and environment template in this repository for the current runtime configuration.
 
----
+## Related repositories
 
-## 🔐 Authentication
+- [Smritim Flutter App](https://github.com/Angeliaaju/smritim-app)
+- [Smritim Privacy](https://github.com/Angeliaaju/smritim-privacy)
 
-- JWT-based auth
-- Role-based guards
-- Hospital-level data isolation
+## Important
 
-Roles:
-- `patient`
-- `clinician`
-- `hospital_admin`
-
----
-
-## 📡 API Highlights
-
-### Alerts
-```
-GET /api/alerts
-```
-
-### PvPI
-```
-POST /api/pvpi/from-alert
-POST /api/pvpi/submit
-```
-
-### Chatbot
-```
-POST /api/patient/chatbot/adherence
-POST /api/patient/chatbot/symptoms
-```
-
-### Drugs & Rules
-```
-GET /api/drugs/:name/symptoms
-```
-
----
-
-## 🧪 Rule Engine
-
-- Drug-specific rules
-- Multi-symptom matching
-- Threshold-based triggering
-- Severity escalation
-
----
-
-## 📜 Audit Logging
-
-All sensitive actions logged:
-- User
-- Role
-- Entity
-- Payload
-- Timestamp
-
-Supports compliance & traceability.
-
----
-
-## 🚀 Deployment
-
-Recommended:
-- Docker + Nginx
-- AWS / GCP / OCI
-- Managed MySQL
-- Secrets via cloud vault
-
----
-
-## 🛡️ Security Notes
-
-- JWT expiration enforced
-- Role-based access checks
-- Hospital-level data scoping
-- SQL injection protection via ORM
-
----
-
-## 📈 Roadmap
-
-- PvPI auto-export
-- FHIR integration
-- Advanced analytics dashboard
-- Voice chatbot support
-- Offline sync
-
----
-
-## 👨‍💻 Maintainer
-
-**SMRITIM / MediRaksha Team**
-
-For clinical safety, compliance, and patient-first care.
-
----
-
-## 📄 License
-
-Proprietary – Internal / Research Use
+This repository documents software functionality. It does not by itself establish clinical efficacy, regulatory approval, or compliance certification. Validate security, privacy, and clinical workflows before use with real patient data.
